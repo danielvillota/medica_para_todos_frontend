@@ -5,12 +5,24 @@ import './AfiliacionDetalle.css'
 import AfiliacionesTitular from "./detalle/AfiliacionesTitular";
 import ActualizarTitular from "./detalle/ActualizarTitular";
 import BeneficiarioDetalle from "../beneficiario/BeneficiarioDetalle";
+import AporteLista from "../aporte/AporteLista";
+import AporteRegistro from "../aporte/AporteRegistro";
 
 const API_URL = "http://127.0.0.1:8000/api";
 
 interface Afiliacion {
   id: number;
   id_titular: number;
+}
+
+interface Aporte {
+    id: number;
+    fecha_recibo: string;
+    recibo: string;
+    abono: string;
+    id_afiliacion: number;
+    id_asesor: number;
+    id_usuario: number;
 }
 
 function AfiliacionDetalle(){
@@ -20,6 +32,8 @@ function AfiliacionDetalle(){
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
     const [actualizacionTitular, setActualizacionTitular] = useState(0);
+    const [actualizarAportes, setActualizarAportes] = useState(0);
+    const [aporteSeleccionado, setAporteSeleccionado] = useState<Aporte | null>(null);
 
     useEffect(() => {
         const obtenerAfiliacion = async () => {
@@ -80,7 +94,8 @@ function AfiliacionDetalle(){
             </div>
                 <BeneficiarioDetalle idTitular={afiliacion.id_titular}/>
             <div>
-                
+                <AporteRegistro key={aporteSeleccionado?.id ?? "nuevo"} idAfiliacion={afiliacion.id} onRegistrado={() => {setAporteSeleccionado(null);setActualizarAportes(prev => prev + 1);}}aporteEditar={aporteSeleccionado} onCancelar={() => setAporteSeleccionado(null)}/>
+                <AporteLista key={actualizarAportes} idAfiliacion={afiliacion.id} onEditar={(aporte) => setAporteSeleccionado(aporte)}/>
             </div>
 
             <div className="detalle-fila">
