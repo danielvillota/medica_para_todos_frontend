@@ -1,0 +1,92 @@
+
+.aporte-lista {
+    width: 100%;
+}
+
+.resumen-aportes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.resumen-aporte-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.resumen-aporte-item span {
+    color: #666;
+    font-size: 14px;
+}
+
+.resumen-aporte-item strong {
+    font-size: 20px;
+}
+
+.tabla-aportes-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-aportes-contenedor table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.tabla-aportes-contenedor th,
+.tabla-aportes-contenedor td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.tabla-aportes-contenedor th {
+    background-color: #f2f2f2;
+}
+
+.mensaje-error {
+    color: #d32f2f;
+}
+
+.btn-eliminar-aporte {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #dc3545;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-eliminar-aporte:hover {
+    background-color: #b02a37;
+}
+
+.btn-modificar-aporte {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #1976d2;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+    margin-right: 7px;
+}
+
+.btn-cancelar-aporte {
+    margin-left: 10px;
+    background-color: #777 !important;
+}
+
+@media (max-width: 768px) {
+    .resumen-aportes {
+        grid-template-columns: 1fr;
+    }
+}
