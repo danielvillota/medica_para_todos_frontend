@@ -21,3 +21,17 @@
   border-bottom: 2px solid #ddd;
   margin-bottom: 20px;
 }
+
+.btn-carnet {
+    display: inline-block;
+    padding: 7px 12px;
+    background-color: #198754;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.btn-carnet:hover {
+    background-color: #146c43;
+}

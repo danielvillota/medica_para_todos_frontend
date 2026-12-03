@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import './AfiliacionesTitular.css'
+import { Link } from "react-router-dom";
 
 const API_URL = "http://127.0.0.1:8000/api";
 
@@ -456,6 +457,14 @@ function AfiliacionesTitular({ idTitular }: Props) {
                           >
                             Detalle
                           </button>
+                          {afiliacion.is_active && (
+                              <Link
+                                  to={`/afiliaciones/${afiliacion.id}/carnet`}
+                                  className="btn-carnet"
+                              >
+                                  Carnet PDF
+                              </Link>
+                          )}
                           {afiliacion.is_active && (
                             <button
                               type="button"

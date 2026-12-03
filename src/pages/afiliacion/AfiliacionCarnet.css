@@ -1,0 +1,180 @@
+
+.vista-carnet {
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.acciones-carnet {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.btn-imprimir-carnet {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #1976d2;
+    color: white;
+    cursor: pointer;
+}
+
+/* Carnets uno debajo del otro */
+.carnet-contenedor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Diseño general */
+.carnet {
+    position: relative;
+    width: 470px;
+    height: 340px;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+    box-sizing: border-box;
+}
+
+/* Fondo frontal */
+.carnet-frente {
+    background-image: url("/images/carnet_1.svg");
+}
+
+/* Fondo posterior */
+.carnet-reverso {
+    background-image: url("/images/carnet_reverso.svg");
+}
+
+/* Datos del titular y beneficiarios */
+.datos-carnet {
+    position: absolute;
+    top: 32%;
+    left: 5%;
+    right: 5%;
+    color: #111;
+}
+
+/* Nombre del titular */
+.nombre-titular {
+    font-size: 14px;
+    font-weight: bold;
+    font-style: italic;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+}
+
+/* Beneficiarios */
+.beneficiarios-carnet {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 30px;
+    max-height: 165px;
+    overflow: hidden;
+}
+
+.beneficiarios-carnet li {
+    font-size: 11px;
+    font-weight: 600;
+    font-style: italic;
+    text-transform: uppercase;
+    line-height: 1.6;
+}
+
+/* Franja inferior */
+.pie-carnet {
+    position: absolute;
+    bottom: 3%;
+    left: 4%;
+    right: 4%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #222;
+}
+
+.pie-carnet span {
+    white-space: nowrap;
+}
+
+.pie-carnet strong {
+    font-weight: bold;
+}
+
+.mensaje-error {
+    color: #d32f2f;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 600px) {
+    .acciones-carnet {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .carnet {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 550 / 340;
+    }
+
+    .nombre-titular {
+        font-size: 11px;
+    }
+
+    .beneficiarios-carnet li {
+        font-size: 9px;
+    }
+
+    .pie-carnet {
+        font-size: 9px;
+    }
+}
+
+/* Impresión PDF */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .no-imprimir {
+        display: none !important;
+    }
+
+    .vista-carnet {
+        padding: 0;
+    }
+
+    .carnet-contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10mm;
+    }
+
+    .carnet {
+        width: 180mm;
+        height: 111.27mm;
+        border-radius: 3mm;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        break-inside: avoid;
+    }
+}
