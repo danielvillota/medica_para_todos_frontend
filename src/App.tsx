@@ -12,6 +12,7 @@ import AfiliacionRegistro from './components/afiliacion/AfiliacionRegistro'
 import AfiliacionDetalle from './components/afiliacion/AfiliacionDetalle'
 import BeneficiariosLista from './components/beneficiario/BeneficiariosLista'
 import AfiliacionCarnet from './pages/afiliacion/AfiliacionCarnet'
+import AfiliacionReporte from './pages/afiliacion/AfiliacionReporte'
 
 function App() {
 
@@ -29,6 +30,7 @@ function App() {
             <Route path='/afiliaciones/:id' element={<AfiliacionDetalle/>}/>
             <Route path='/beneficiarios' element={<BeneficiariosLista/>}/>
             <Route path='/afiliaciones/:id/carnet' element={<AfiliacionCarnet/>}/>
+            <Route path='/afiliaciones/reporte' element={<AfiliacionReporte/>}/>
         </Route>
       </Routes>
     </BrowserRouter>

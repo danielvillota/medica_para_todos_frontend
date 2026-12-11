@@ -22,6 +22,7 @@ function Sidebar() {
                     <li><Link to="/papelerias">Papeleria</Link></li>
                     <li><Link to="/afiliaciones">Afiliaciones</Link></li>
                     <li><Link to="/beneficiarios">Beneficiarios</Link></li>
+                    <li><Link to="/afiliaciones/reporte">Generar Reporte</Link></li>
                 </ul>
             </nav>
 
